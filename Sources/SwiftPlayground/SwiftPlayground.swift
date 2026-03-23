@@ -1,31 +1,38 @@
 // The Swift Programming Language
 // https://docs.swift.org/swift-book
-
+import Foundation
 @main
 struct SwiftPlayground {
     static func main() {
+        // constants and variables
+        ///the vocabulary to test the users
+        /// 1 target word, 1 right answer and 2 wrong answer
+        let vocabulary = [
+            ["Hello",        "Konnichiwa", "Konbanwa", "Sayonara", "Arigatoo"],
+            ["Good evening", "Konnichiwa", "Konbanwa", "Sayonara", "Arigatoo"],
+            ["Good bye",     "Konnichiwa", "Konbanwa", "Sayonara", "Arigatoo"],
+            ["Thank you",    "Konnichiwa", "Konbanwa", "Sayonara", "Arigatoo"],
+        ]
 
-func myFirstFunc(){
+        /// the indice of the question that the user got wrong
+        var incorrectIndice: [Int] = []
 
-}
+        /// the number of wrong questions 1st time around
+        var incorrectCount = 0
+        
+        // number of questions right
+        var correctCount = 0
+        //loop until all questions are asked
+        
+        while correctCount < vocabulary.count {
+        // show questions
+        print("Translate '\(vocabulary[correctCount][0])' to Japanese")
+        // present possible answers
+        print(vocabulary[correctCount][1])
+        correctCount = vocabulary.count
+        // check if usees are right
 
-func eggStoreMenu() {
-    print("==== Egg Shop ====")
-    print("1.   Add eggs")
-    print("2.   Sell eggs")
-    print("3.   Show current stock")
-    print("4.   Show total eggs sold")
-    print("5.   Exit")
-    print("Choose an option:")
-    return
-}
-eggStoreMenu()
-if let userInput = readLine(), let option = Int(userInput) {
-    print("Option \(option) has been seclected")
-} else {
-    print("Please selcect a number")
-    
-}
-
-}
+        // If not, note it ask it later
+        }
+    }
 }
