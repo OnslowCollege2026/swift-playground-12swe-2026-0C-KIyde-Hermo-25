@@ -18,21 +18,58 @@ struct SwiftPlayground {
         var incorrectIndice: [Int] = []
 
         /// the number of wrong questions 1st time around
-        var incorrectCount = 0
-        
+        let incorrectCount = 0
+
         // number of questions right
         var correctCount = 0
-        //loop until all questions are asked
         
+        //loop until all questions are asked
         while correctCount < vocabulary.count {
+
         // show questions
-        print("Translate '\(vocabulary[correctCount][0])' to Japanese")
+        let englishWord = vocabulary[incorrectCount][0]
+        let correctWord = vocabulary[incorrectCount][1]
+        let otherWord = vocabulary[incorrectCount].dropFirst().shuffled()
         // present possible answers
-        print(vocabulary[correctCount][1])
-        correctCount = vocabulary.count
+        print("Please translate \(englishWord)")
+        otherWord.forEach { answer in
+            print("- \(answer)")
+        }
+        
+        if let userInput = readLine(), userInput.lowercased() == correctWord.lowercased() {
+            correctCount = correctCount + 1
+            print("Correct")
+        } else {
+            incorrectIndice.append(incorrectCount)
+            print("Wrong, answer is \(correctWord)")
+        }
+        correctCount = correctCount + 1
+        }
+        
+        while incorrectIndice.count > 0 {
+        
+        let index = incorrectIndice[0]
+
+        let englishWord = vocabulary[index][0]
+        let correctWord = vocabulary[index][1]
+        let otherWord = vocabulary[index].dropFirst().shuffled()
+        // present possible answers
+        print("Please translate \(englishWord)")
+        otherWord.forEach { answer in
+            print("- \(answer)")
+        }
+        
+        if let userInput = readLine(), userInput.lowercased() == correctWord.lowercased() {
+            incorrectIndice.removeFirst()
+            print("Correct")
+        } else {
+            
+            print("Wrong, answer is \(correctWord)")
+        }
+        }
         // check if usees are right
 
         // If not, note it ask it later
         }
+
     }
-}
