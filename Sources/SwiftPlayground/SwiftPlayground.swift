@@ -4,7 +4,7 @@ import Foundation
 @main
 struct SwiftPlayground {
     static func main() {
-        // constants and variables
+        // constants and variables.
         ///the vocabulary to test the users
         /// 1 target word, 1 right answer and 2 wrong answer
         let vocabulary = [
